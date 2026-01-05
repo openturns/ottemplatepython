@@ -1,9 +1,13 @@
 [build-system]
-requires = [ "setuptools"]
+requires = ["setuptools"]
 
 [project]
 name = "ottemplate-python"
 version = "0.1"
 description = "Template"
 readme = "README.rst"
-dependencies = [ "numpydoc","sphinx_gallery", "sphinx", "matplotlib", "openturns",]
+dependencies = ["openturns"]
+
+[project.optional-dependencies]
+doc = ["numpydoc", "sphinx-gallery", "sphinx", "matplotlib"]
+test = ["pytest"]
