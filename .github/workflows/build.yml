@@ -7,15 +7,15 @@ jobs:
   conda-linux:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: conda-incubator/setup-miniconda@v3
+      - uses: actions/checkout@v7
+      - uses: conda-incubator/setup-miniconda@v4
         with:
           miniforge-version: latest
           conda-remove-defaults: "true"
       - name: Build
         shell: bash -l {0}
         run: |
-          conda install -y setuptools openturns numpy pytest numpydoc sphinx sphinx-gallery sphinx_rtd_theme pandoc flake8 matplotlib
+          conda install -y hatchling openturns numpy pytest numpydoc sphinx sphinx-gallery sphinx_rtd_theme pandoc flake8 matplotlib
           flake8 --max-line-length=120
           pip install .
           pytest
@@ -25,7 +25,7 @@ jobs:
         if: ${{ github.ref == 'refs/heads/main' }}
         run: |
           exit 0
-          git clone --depth 1 https://${{ secrets.GH_TOKEN }}@github.com/openturns/openturns.github.io.git /tmp/io
+          git clone --depth 1 https://x-access-token:${{ secrets.GH_TOKEN }}@github.com/openturns/openturns.github.io.git /tmp/io
           mkdir -p /tmp/io/ottemplate/master
           cp -r doc/_build/html/* /tmp/io/ottemplate/master
           cd /tmp/io

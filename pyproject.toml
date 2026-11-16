@@ -1,5 +1,6 @@
 [build-system]
-requires = ["setuptools"]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
 [project]
 name = "ottemplate-python"
@@ -7,6 +8,9 @@ version = "0.1"
 description = "Template"
 readme = "README.rst"
 dependencies = ["openturns"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["ottemplate"]
 
 [project.optional-dependencies]
 doc = ["numpydoc", "sphinx-gallery", "sphinx", "matplotlib"]
